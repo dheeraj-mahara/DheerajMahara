@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offset Dual Smooth Follow Cursor</title>
+    <style>
+        body {
+            background-color: #1a1a1a;
+            height: 100vh;
+            margin: 0;
+            cursor: default;
+            overflow: hidden;
+        }
+
+        #cursor-outline {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+        }
+
+        #cursor-dot {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background-color: white;
+            border-radius: 50%;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+        }
+
+        .content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+
+    <div id="cursor-outline"></div>
+   
+    <div id="cursor-dot"></div>
+
+   
+
+   <script>
+    let co = document.querySelector('#cursor-outline') ;
+    let cd = document.querySelector('#cursor-dot') ;
+    let mouseX = 0 , mouseY = 0 ;
+    let outlineX = 0 , outlineY = 0 ;
+    let dotX = 0 , dotY = 0;
+    let outlineSpeed =0.1 ; 
+    let DotSpeed =0.25;
+    let body =  document.body.addEventListener('mousemove' , (e)=>{
+        mouseX=e.clientX
+        mouseY=e.clientY
+        // console.log(`Mouse Position : X =${mouseX} , Y = ${mouseY}`);
+     })
+     function Animation () {
+       outlineX+=(mouseX-outlineX)*outlineSpeed
+       outlineY+=((mouseY-outlineY)*outlineSpeed);
+       dotX+=(mouseX-dotX)*DotSpeed
+       dotY+=(mouseY-dotY)*DotSpeed;
+
+       
+
+           co.style.left=`${outlineX}px`
+           co.style.top=`${outlineY}px`
+           cd.style.left=`${dotX}px`
+           cd.style.top=`${dotY}px`
+     
+
+       requestAnimationFrame(Animation)
+       
+    }
+    Animation()
+    </script>
+</body>
+</html>

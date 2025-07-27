@@ -1,0 +1,138 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box      ;
+}
+
+.main{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    flex-direction: column;
+}
+.main1{
+    background-image: url(snakes-and-ladders.jpg);
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 550px;
+    width: 550px;
+    display: flex;
+    flex-wrap: wrap-reverse;
+    
+}
+.row{
+    display: flex;
+
+}
+.row-revers{
+    flex-direction: row-reverse;
+}
+.box{
+    /* border: 1px solid rgb(0, 0, 0); */
+    height: 55px;
+    width: 55px;
+}
+.dise{
+    display: flex;
+    border: 2px solid black;
+    height: 60px;
+    width: 60px;
+    position: absolute;
+    transform: translate(-334px, 245px);
+    justify-content: center;
+    align-items: center;
+
+}
+.dice_number{
+    height: 100%;
+    width: 100%;
+    font-size: x-large;
+    outline: none;
+    display: none;
+}
+
+.point{
+    display: none;
+    animation-name: diseroll;
+    animation-duration: .5s;
+    animation-iteration-count: 1;
+}
+.icoon{
+    display: none;
+    color: rgb(255, 0, 0);
+    display: none;
+    filter: drop-shadow(2px 4px 6px white);
+
+}
+.goatbox{
+
+    padding: 5px;
+    position: absolute;
+    transform: translate(-391px, 246px);
+}
+@keyframes diseroll {
+     
+    0%{
+       transform:translateY(-5px) translateX(5px) rotateX(360deg);
+     
+   }
+   20%{
+       
+       transform:translateY(5px) translateX(5px) rotateY(300deg) ;
+    
+       
+   }
+   40%{
+       transform:translateY(-10px) translateX(-10px) rotateX(270deg); 
+       
+   } 
+   60%{
+    transform:translateY(5px) translateX(-5px) rotateX(10deg);
+  
+}
+80%{
+    
+    transform:translateY(-5px) translateX(5px) rotateY(100deg) ;
+ 
+    
+}
+100%{
+    transform:translateY(10px) translateX(10px) rotateY(200deg); 
+    
+}
+}
+
+@media screen and ( max-width:800px){
+    .main1 {
+        height: 400px;
+        width: 400px;
+    }
+    .box {
+        height: 40px;
+        width: 40px;
+    }
+    .dise{
+        height: 45px;
+        width: 45px;
+        transform: translate(-228px, 178px);
+    
+    }
+    
+}
+@media screen and ( max-width:500px){
+    .main1 {
+        height: 300px;
+        width: 300px;
+    }
+    .box {
+        height: 30px;
+        width: 30px;
+    }
+    .dise{
+    height: 30px;
+    width: 30px;
+    transform: translate(-135px, 169px);
+
+    }
+}
